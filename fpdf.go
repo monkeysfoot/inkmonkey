@@ -4746,9 +4746,16 @@ func (f *Fpdf) putimages() {
 		keyList = append(keyList, key)
 	}
 
-	// Sort the keyList []string by the corresponding image's width.
+	// Sort the keyList []string by the corresponding image's width, then by
+	// key, so that equal-width images have a total, repeatable order.
 	if f.catalogSort {
-		sort.SliceStable(keyList, func(i, j int) bool { return f.images[keyList[i]].w < f.images[keyList[j]].w })
+		sort.SliceStable(keyList, func(i, j int) bool {
+			wi, wj := f.images[keyList[i]].w, f.images[keyList[j]].w
+			if wi != wj {
+				return wi < wj
+			}
+			return keyList[i] < keyList[j]
+		})
 	}
 
 	// Maintain a list of inserted image SHA-1 hashes, with their
@@ -4848,7 +4855,13 @@ func (f *Fpdf) putxobjectdict() {
 			keyList = append(keyList, key)
 		}
 		if f.catalogSort {
-			sort.SliceStable(keyList, func(i, j int) bool { return f.images[keyList[i]].i < f.images[keyList[j]].i })
+			sort.SliceStable(keyList, func(i, j int) bool {
+				ii, ij := f.images[keyList[i]].i, f.images[keyList[j]].i
+				if ii != ij {
+					return ii < ij
+				}
+				return keyList[i] < keyList[j]
+			})
 		}
 		for _, key = range keyList {
 			image = f.images[key]
@@ -4888,7 +4901,13 @@ func (f *Fpdf) putresourcedict() {
 			keyList = append(keyList, key)
 		}
 		if f.catalogSort {
-			sort.SliceStable(keyList, func(i, j int) bool { return f.fonts[keyList[i]].i < f.fonts[keyList[j]].i })
+			sort.SliceStable(keyList, func(i, j int) bool {
+				ii, ij := f.fonts[keyList[i]].i, f.fonts[keyList[j]].i
+				if ii != ij {
+					return ii < ij
+				}
+				return keyList[i] < keyList[j]
+			})
 		}
 		for _, key = range keyList {
 			font = f.fonts[key]

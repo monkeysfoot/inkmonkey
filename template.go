@@ -187,7 +187,7 @@ func (f *Fpdf) putTemplates() {
 				for key = range tImages {
 					keyList = append(keyList, key)
 				}
-				if gl.catalogSort {
+				if f.catalogSort {
 					sort.Strings(keyList)
 				}
 				for _, key = range keyList {
