@@ -1,3 +1,13 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/inkmonkey-wordmark-dark.png">
+    <img src="docs/brand/inkmonkey-wordmark.png" alt="inkmonkey" width="480">
+  </picture>
+</p>
+<p align="center">
+  <img src="docs/brand/inkmonkey-mascot.png" alt="The inkmonkey mascot: a cartoon monkey splashing ink on a PDF page" width="240">
+</p>
+
 # inkmonkey
 
 ## Attribution
@@ -22,6 +32,11 @@ reproduced [below](#upstream-acknowledgments).
 inkmonkey is **not affiliated with or endorsed by** go-pdf/fpdf,
 jung-kurt/gofpdf, FPDF, or any of their authors. Please do not report
 inkmonkey problems to those projects.
+
+The inkmonkey name, logo, wordmark and mascot artwork in
+[`docs/brand/`](docs/brand/) are **not** covered by the MIT licence. They are
+© 2026 monkeysfoot, all rights reserved; see
+[docs/brand/README.md](docs/brand/README.md).
 
 ## What inkmonkey is
 
