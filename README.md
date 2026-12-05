@@ -1,213 +1,120 @@
-# GoFPDF document generator
+# inkmonkey
 
-[![GitHub release](https://img.shields.io/github/release/go-pdf/fpdf.svg)](https://codeberg.org/go-pdf/fpdf/releases)
-[![CI](https://codeberg.org/go-pdf/fpdf/workflows/CI/badge.svg)](https://codeberg.org/go-pdf/fpdf/actions)
-[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/go-pdf/fpdf/master/LICENSE)
-[![Report](https://goreportcard.com/badge/codeberg.org/go-pdf/fpdf)](https://goreportcard.com/report/codeberg.org/go-pdf/fpdf)
-[![GoDoc](https://img.shields.io/badge/godoc-GoFPDF-blue.svg)](https://godoc.org/codeberg.org/go-pdf/fpdf)
+## Attribution
 
-![](https://codeberg.org/go-pdf/fpdf/raw/master/image/logo_gofpdf.jpg)
+**inkmonkey is a fork of [go-pdf/fpdf](https://codeberg.org/go-pdf/fpdf).**
+go-pdf/fpdf continues [jung-kurt/gofpdf](https://github.com/jung-kurt/gofpdf)
+by Kurt Jung, which in turn is a Go port of Olivier Plathey's
+[FPDF](http://www.fpdf.org/) for PHP.
 
-Package `go-pdf/fpdf` implements a PDF document generator with high level
-support for text, drawing and images.
+The original authors and copyright holders, as named in [LICENSE](LICENSE):
 
-## Features
+- The Go-PDF authors (go-pdf/fpdf), copyright 2021
+- David Barnes, copyright 2020
+- Kurt Jung and the contributors acknowledged in the documentation
+  (jung-kurt/gofpdf), copyright 2017
 
-  - UTF-8 support
-  - Choice of measurement unit, page format and margins
-  - Page header and footer management
-  - Automatic page breaks, line breaks, and text justification
-  - Inclusion of JPEG, PNG, GIF, TIFF and basic path-only SVG images
-  - Colors, gradients and alpha channel transparency
-  - Outline bookmarks
-  - Internal and external links
-  - TrueType, Type1 and encoding support
-  - Page compression
-  - Lines, Bézier curves, arcs, and ellipses
-  - Rotation, scaling, skewing, translation, and mirroring
-  - Clipping
-  - Document protection
-  - Layers
-  - Templates
-  - Barcodes
-  - Charting facility
-  - Import PDFs as templates
+inkmonkey is used under the [MIT licence](LICENSE), and credit for nearly all
+of its code goes to them. LICENSE and every copyright notice in the source are
+kept exactly as upstream has them. The full upstream acknowledgments are
+reproduced [below](#upstream-acknowledgments).
 
-gofpdf has no dependencies other than the Go standard library. All tests
-pass on Linux, Mac and Windows platforms.
+inkmonkey is **not affiliated with or endorsed by** go-pdf/fpdf,
+jung-kurt/gofpdf, FPDF, or any of their authors. Please do not report
+inkmonkey problems to those projects.
 
-gofpdf supports UTF-8 TrueType fonts and “right-to-left” languages. Note
-that Chinese, Japanese, and Korean characters may not be included in
-many general purpose fonts. For these languages, a specialized font (for
-example,
-[NotoSansSC](https://github.com/jsntn/webfonts/blob/master/NotoSansSC-Regular.ttf)
-for simplified Chinese) can be used.
+## What inkmonkey is
 
-Also, support is provided to automatically translate UTF-8 runes to code
-page encodings for languages that have fewer than 256 glyphs.
+A Go library for generating PDF documents: text, drawing, images, fonts
+(including UTF-8 TrueType), templates, layers, links, attachments, barcodes
+and the rest of go-pdf/fpdf's feature set. The API is upstream's, unchanged;
+only the module path and package name differ.
 
-## Installation
-
-To install the package on your system, run
+It is based on go-pdf/fpdf **v0.12.0**.
 
 ``` shell
-go get codeberg.org/go-pdf/fpdf
+go get github.com/monkeysfoot/inkmonkey
 ```
-
-Later, to receive updates, run
-
-``` shell
-go get -u -v codeberg.org/go-pdf/fpdf/...
-```
-
-## Quick Start
-
-The following Go code generates a simple PDF file.
 
 ``` go
-pdf := fpdf.New("P", "mm", "A4", "")
+import "github.com/monkeysfoot/inkmonkey"
+
+pdf := inkmonkey.New("P", "mm", "A4", "")
 pdf.AddPage()
 pdf.SetFont("Arial", "B", 16)
 pdf.Cell(40, 10, "Hello, world")
 err := pdf.OutputFileAndClose("hello.pdf")
 ```
 
-See the functions in the
-[fpdf\_test.go](https://codeberg.org/go-pdf/fpdf/blob/master/fpdf_test.go)
-file (shown as examples in this documentation) for more advanced PDF
-examples.
+Code written against go-pdf/fpdf can switch by importing
+`fpdf "github.com/monkeysfoot/inkmonkey"`, which keeps every `fpdf.` call site
+as it is. The package documentation, the examples in `fpdf_example_test.go`
+and upstream's [README at v0.12.0](https://codeberg.org/go-pdf/fpdf/src/tag/v0.12.0/README.md)
+all apply.
 
-## Errors
+## Why it exists
 
-If an error occurs in an Fpdf method, an internal error field is set.
-After this occurs, Fpdf method calls typically return without performing
-any operations and the error state is retained. This error management
-scheme facilitates PDF generation since individual method calls do not
-need to be examined for failure; it is generally sufficient to wait
-until after `Output()` is called. For the same reason, if an error
-occurs in the calling application during PDF generation, it may be
-desirable for the application to transfer the error to the Fpdf instance
-by calling the `SetError()` method or the `SetErrorf()` method. At any
-time during the life cycle of the Fpdf instance, the error state can be
-determined with a call to `Ok()` or `Err()`. The error itself can be
-retrieved with a call to `Error()`.
+- **Determinism.** The projects built on inkmonkey need byte-identical PDFs from
+  identical input, so renders can be compared against golden files and
+  reproduced later. Upstream's `SetCatalogSort` aims at this but has gaps;
+  inkmonkey fixes them and tests for them.
+- **Contribution policy.** Upstream does not accept AI-assisted
+  contributions. inkmonkey's maintenance is AI-assisted, so its fixes live
+  here rather than being offered upstream.
 
-## Conversion Notes
+### Determinism guarantees
 
-This package is a relatively straightforward translation from the
-original [FPDF](http://www.fpdf.org/) library written in PHP (despite
-the caveat in the introduction to [Effective
-Go](https://golang.org/doc/effective_go.html)). The API names have been
-retained even though the Go idiom would suggest otherwise (for example,
-`pdf.GetX()` is used rather than simply `pdf.X()`). The similarity of
-the two libraries makes the original FPDF website a good source of
-information. It includes a forum and FAQ.
+Given the same inputs, the same Go toolchain version, and a document set up
+with `SetCatalogSort(true)`, `SetCreationDate` and `SetModificationDate`,
+inkmonkey writes the same bytes on every run. Fixes are made test-first:
+each one starts with a test that renders a document repeatedly and requires
+identical output.
 
-However, some internal changes have been made. Page content is built up
-using buffers (of type bytes.Buffer) rather than repeated string
-concatenation. Errors are handled as explained above rather than
-panicking. Output is generated through an interface of type io.Writer or
-io.WriteCloser. A number of the original PHP methods behave differently
-based on the type of the arguments that are passed to them; in these
-cases additional methods have been exported to provide similar
-functionality. Font definition files are produced in JSON rather than
-PHP.
+The guarantee does not yet cover these, which still write in Go map
+iteration order regardless of `SetCatalogSort`:
 
-## Example PDFs
+- spot colours (`AddSpotColor`), when a document has more than one;
+- page boxes (`SetPageBox`), when a page has more than one;
+- objects and templates imported through `contrib/gofpdi`;
+- alias replacement (`RegisterAlias`), when one alias overlaps another.
 
-A side effect of running `go test ./...` is the production of a number
-of example PDFs. These can be found in the gofpdf/pdf directory after
-the tests complete.
+Compressed streams come from Go's `compress/flate`, so output can change
+between Go releases. The reference PDFs under `pdf/reference` match the Go
+version in `go.mod`, which is the version CI uses.
 
-Please note that these examples run in the context of a test. In order
-run an example as a standalone application, you’ll need to examine
-[fpdf\_test.go](https://codeberg.org/go-pdf/fpdf/blob/master/fpdf_test.go)
-for some helper routines, for example `exampleFilename()` and
-`summary()`.
+## Changes from upstream
 
-Example PDFs can be compared with reference copies in order to verify
-that they have been generated as expected. This comparison will be
-performed if a PDF with the same name as the example PDF is placed in
-the fpdf/pdf/reference directory and if the third argument to
-`ComparePDFFiles()` in internal/example/example.go is true. (By default
-it is false.) The routine that summarizes an example will look for this
-file and, if found, will call `ComparePDFFiles()` to check the example
-PDF for equality with its reference PDF. If differences exist between
-the two files they will be printed to standard output and the test will
-fail. If the reference file is missing, the comparison is considered to
-succeed. In order to successfully compare two PDFs, the placement of
-internal resources must be consistent and the internal creation
-timestamps must be the same. To do this, the methods `SetCatalogSort()`
-and `SetCreationDate()` need to be called for both files. This is done
-automatically for all examples.
+- Module path `github.com/monkeysfoot/inkmonkey`, root package `inkmonkey`
+  (mechanical rename; importers inside the repo alias it as `fpdf`).
+- With `SetCatalogSort(true)`, images of equal pixel width are written in a
+  total order (width, then key) instead of random order. Images and fonts
+  that share a content hash are likewise ordered by key in the resource
+  dictionaries, and a template's images follow the document's own
+  `SetCatalogSort` setting rather than the package default.
+- This README and a GitHub Actions workflow running `go test ./...` on Linux
+  and Windows.
 
-## Nonstandard Fonts
+## Pulling upstream fixes
 
-Nothing special is required to use the standard PDF fonts (courier,
-helvetica, times, zapfdingbats) in your documents other than calling
-`SetFont()`.
-
-You should use `AddUTF8Font()` or `AddUTF8FontFromBytes()` to add a
-TrueType UTF-8 encoded font. Use `RTL()` and `LTR()` methods switch
-between “right-to-left” and “left-to-right” mode.
-
-In order to use a different non-UTF-8 TrueType or Type1 font, you will
-need to generate a font definition file and, if the font will be
-embedded into PDFs, a compressed version of the font file. This is done
-by calling the MakeFont function or using the included makefont command
-line utility. To create the utility, cd into the makefont subdirectory
-and run “go build”. This will produce a standalone executable named
-makefont. Select the appropriate encoding file from the font
-subdirectory and run the command as in the following example.
+The `upstream` remote points at https://codeberg.org/go-pdf/fpdf. Upstream
+releases are merged by tag, never rebased:
 
 ``` shell
-./makefont --embed --enc=../font/cp1252.map --dst=../font ../font/calligra.ttf
+git fetch upstream --tags
+git merge v0.13.0        # the upstream tag being adopted
+go test ./...
 ```
 
-In your PDF generation code, call `AddFont()` to load the font and, as
-with the standard fonts, SetFont() to begin using it. Most examples,
-including the package example, demonstrate this method. Good sources of
-free, open-source fonts include [Google
-Fonts](https://fonts.google.com/) and [DejaVu
-Fonts](http://dejavu-fonts.org/).
-
-## Related Packages
-
-The [draw2d](https://github.com/llgcode/draw2d) package is a two
-dimensional vector graphics library that can generate output in
-different forms. It uses `go-pdf/fpdf` for its document production mode.
-
-## Contributing Changes
-
-`go-pdf/fpdf` is a global community effort and you are invited to make it even
-better. If you have implemented a new feature or corrected a problem,
-please consider contributing your change to the project. A contribution
-that does not directly pertain to the core functionality of `go-pdf/fpdf`
-should be placed in its own directory directly beneath the `contrib`
-directory.
-
-Here are guidelines for making submissions. Your change should
-
-  - be compatible with the MIT License
-  - be properly documented
-  - be formatted with `go fmt`
-  - include an example in
-    [fpdf\_test.go](https://codeberg.org/go-pdf/fpdf/blob/master/fpdf_test.go)
-    if appropriate
-  - conform to the standards of [golint](https://github.com/golang/lint)
-    and [go vet](https://golang.org/cmd/vet/), that is, `golint .` and
-    `go vet .` should not generate any warnings
-  - not diminish [test coverage](https://blog.golang.org/cover)
-  - not include AI-generated code nor any AI-slop
-
-[Pull requests](https://help.github.com/articles/using-pull-requests/)
-are the preferred means of accepting your changes.
+inkmonkey's own changes stay small, separate commits on top, so each merge
+touches as little as possible. When upstream changes this README, keep
+inkmonkey's. If upstream fixes something inkmonkey already fixed, take
+upstream's version and drop inkmonkey's.
 
 ## License
 
-`go-pdf/fpdf` is released under the MIT License. It is copyrighted by Kurt Jung and the contributors acknowledged below.
+MIT, as upstream. See [LICENSE](LICENSE).
 
-## Acknowledgments
+### Upstream acknowledgments
 
 Thank you to Kurt Jung who originally wrote [gofpdf](https://github.com/jung-kurt/gofpdf) in 2013 - 2019.
 This package’s code and documentation are closely derived from the
@@ -255,8 +162,3 @@ support for rounded rectangles. Joe Westcott added underline
 functionality and optimized image storage. Benoit KUGLER contributed
 support for rectangles with corners of unequal radius, modification
 times, and for file attachments and annotations.
-
-## Roadmap
-
-  - Remove all legacy code page font support; use UTF-8 exclusively
-  - Improve test coverage as reported by the coverage tool.
