@@ -97,13 +97,25 @@ version in `go.mod`, which is the version CI uses.
 ## Pulling upstream fixes
 
 The `upstream` remote points at https://codeberg.org/go-pdf/fpdf. Upstream
-releases are merged by tag, never rebased:
+uses the same `vX.Y.Z` tag names as inkmonkey, so its tags are fetched into
+their own `upstream/` namespace:
 
 ``` shell
-git fetch upstream --tags
-git merge v0.13.0        # the upstream tag being adopted
+git remote add upstream https://codeberg.org/go-pdf/fpdf
+git config remote.upstream.tagOpt --no-tags
+git config --add remote.upstream.fetch '+refs/tags/*:refs/tags/upstream/*'
+```
+
+Upstream releases are merged by tag, never rebased:
+
+``` shell
+git fetch upstream
+git merge upstream/v0.13.0   # the upstream tag being adopted
 go test ./...
 ```
+
+Push inkmonkey tags one at a time (`git push origin v0.2.0`), never with
+`--tags`, which would publish the `upstream/` tags too.
 
 inkmonkey's own changes stay small, separate commits on top, so each merge
 touches as little as possible. When upstream changes this README, keep
