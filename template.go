@@ -19,7 +19,7 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package fpdf
+package inkmonkey
 
 import (
 	"encoding/gob"

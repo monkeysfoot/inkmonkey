@@ -19,7 +19,7 @@ package example_test
 import (
 	"errors"
 
-	"codeberg.org/go-pdf/fpdf/internal/example"
+	"github.com/monkeysfoot/inkmonkey/internal/example"
 )
 
 // ExampleFilename tests the Filename() and Summary() functions.

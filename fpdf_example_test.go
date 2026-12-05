@@ -18,7 +18,7 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package fpdf_test
+package inkmonkey_test
 
 import (
 	"bufio"
@@ -36,9 +36,9 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/go-pdf/fpdf"
-	"codeberg.org/go-pdf/fpdf/internal/example"
-	"codeberg.org/go-pdf/fpdf/internal/files"
+	fpdf "github.com/monkeysfoot/inkmonkey"
+	"github.com/monkeysfoot/inkmonkey/internal/example"
+	"github.com/monkeysfoot/inkmonkey/internal/files"
 )
 
 func loremList() []string {

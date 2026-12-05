@@ -1,4 +1,4 @@
-module codeberg.org/go-pdf/fpdf
+module github.com/monkeysfoot/inkmonkey
 
 go 1.25.0
 

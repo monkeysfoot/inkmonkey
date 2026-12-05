@@ -34,7 +34,7 @@ import (
 	"github.com/boombuler/barcode/ean"
 	"github.com/boombuler/barcode/qr"
 	"github.com/boombuler/barcode/twooffive"
-	"codeberg.org/go-pdf/fpdf"
+	fpdf "github.com/monkeysfoot/inkmonkey"
 	pdf417 "github.com/ruudk/golang-pdf417"
 )
 

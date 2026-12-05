@@ -18,7 +18,7 @@
 
 // Adapted from http://www.fpdf.org/en/script/script89.php by Olivier PLATHEY
 
-package fpdf
+package inkmonkey
 
 import (
 	"fmt"

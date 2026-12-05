@@ -9,7 +9,7 @@ import (
 	"os"
 	"os/exec"
 
-	"codeberg.org/go-pdf/fpdf"
+	fpdf "github.com/monkeysfoot/inkmonkey"
 )
 
 func report(fileStr string, err error) {

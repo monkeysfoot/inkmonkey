@@ -21,7 +21,7 @@
 // PDF protection is adapted from the work of Klemen VODOPIVEC for the fpdf
 // product.
 
-package fpdf
+package inkmonkey
 
 import (
 	"crypto/md5"

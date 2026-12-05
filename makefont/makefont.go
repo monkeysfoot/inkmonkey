@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"codeberg.org/go-pdf/fpdf"
+	fpdf "github.com/monkeysfoot/inkmonkey"
 )
 
 func errPrintf(fmtStr string, args ...any) {

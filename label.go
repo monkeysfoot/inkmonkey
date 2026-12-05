@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style
 // license that can be found in the LICENSE file.
 
-package fpdf
+package inkmonkey
 
 // Adapted from Nice Numbers for Graph Labels by Paul Heckbert from "Graphics
 // Gems", Academic Press, 1990

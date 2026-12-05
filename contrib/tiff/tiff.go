@@ -26,7 +26,7 @@ import (
 	"io"
 	"os"
 
-	"codeberg.org/go-pdf/fpdf"
+	fpdf "github.com/monkeysfoot/inkmonkey"
 	"golang.org/x/image/tiff"
 )
 

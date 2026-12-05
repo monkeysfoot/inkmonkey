@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/go-pdf/fpdf"
+	fpdf "github.com/monkeysfoot/inkmonkey"
 )
 
 var gofpdfDir string
@@ -44,7 +44,7 @@ func setRoot() {
 	if err == nil {
 		gofpdfDir = ""
 		list := strings.Split(filepath.ToSlash(wdStr), "/")
-		for j := len(list) - 1; j >= 0 && list[j] != "fpdf"; j-- {
+		for j := len(list) - 1; j >= 0 && list[j] != "inkmonkey"; j-- {
 			gofpdfDir = filepath.Join(gofpdfDir, "..")
 		}
 	} else {

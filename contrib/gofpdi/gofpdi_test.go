@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	"codeberg.org/go-pdf/fpdf"
-	"codeberg.org/go-pdf/fpdf/internal/example"
+	fpdf "github.com/monkeysfoot/inkmonkey"
+	"github.com/monkeysfoot/inkmonkey/internal/example"
 )
 
 func ExampleNewImporter() {

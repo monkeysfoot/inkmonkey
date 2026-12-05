@@ -1,9 +1,9 @@
 package httpimg_test
 
 import (
-	"codeberg.org/go-pdf/fpdf"
-	"codeberg.org/go-pdf/fpdf/contrib/httpimg"
-	"codeberg.org/go-pdf/fpdf/internal/example"
+	fpdf "github.com/monkeysfoot/inkmonkey"
+	"github.com/monkeysfoot/inkmonkey/contrib/httpimg"
+	"github.com/monkeysfoot/inkmonkey/internal/example"
 )
 
 func ExampleRegister() {

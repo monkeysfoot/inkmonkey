@@ -18,7 +18,7 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package fpdf_test
+package inkmonkey_test
 
 import (
 	"bytes"
@@ -28,8 +28,8 @@ import (
 	"runtime"
 	"testing"
 
-	"codeberg.org/go-pdf/fpdf"
-	"codeberg.org/go-pdf/fpdf/internal/example"
+	fpdf "github.com/monkeysfoot/inkmonkey"
+	"github.com/monkeysfoot/inkmonkey/internal/example"
 )
 
 func init() {

@@ -1,9 +1,9 @@
 package tiff_test
 
 import (
-	"codeberg.org/go-pdf/fpdf"
-	"codeberg.org/go-pdf/fpdf/contrib/tiff"
-	"codeberg.org/go-pdf/fpdf/internal/example"
+	fpdf "github.com/monkeysfoot/inkmonkey"
+	"github.com/monkeysfoot/inkmonkey/contrib/tiff"
+	"github.com/monkeysfoot/inkmonkey/internal/example"
 )
 
 // ExampleRegisterFile demonstrates the loading and display of a TIFF image.
