@@ -129,13 +129,48 @@ git merge upstream/v0.13.0   # the upstream tag being adopted
 go test ./...
 ```
 
-Push inkmonkey tags one at a time (`git push origin v0.2.0`), never with
-`--tags`, which would publish the `upstream/` tags too.
+Upstream changes are published as the next inkmonkey version, below.
 
 inkmonkey's own changes stay small, separate commits on top, so each merge
 touches as little as possible. When upstream changes this README, keep
 inkmonkey's. If upstream fixes something inkmonkey already fixed, take
 upstream's version and drop inkmonkey's.
+
+## Releasing
+
+inkmonkey versions are annotated `vX.Y.Z` tags on `main`. While inkmonkey is
+`v0.x`, a fix bumps the patch and a feature, behaviour change or adopted
+upstream release bumps the minor. Record the upstream base in the tag message.
+
+``` shell
+git switch main && git pull
+go vet ./... && go test ./...
+git tag -a v0.2.0 -m "v0.2.0: <what changed>; upstream base v0.12.0"
+git push origin v0.2.0
+```
+
+- **Push one tag by name, never `git push --tags`** (or `--mirror`). The clone
+  holds upstream's tags as `upstream/vX.Y.Z`, and `--tags` would publish them.
+- **A published tag is permanent.** Once anyone fetches a version, the Go
+  module proxy and checksum database keep that exact commit forever. Never
+  move or delete a tag; release the next version instead, and retract a bad
+  one with a `retract` directive in `go.mod`.
+
+### Guards
+
+Set up every clone with:
+
+``` shell
+git config core.hooksPath .githooks
+git remote set-url --push upstream DISABLED
+```
+
+[`.githooks/pre-push`](.githooks/pre-push) refuses any tag that isn't a
+`vX.Y.Z` release name (so `--tags` fails on the `upstream/` tags), a
+lightweight release tag, moving or deleting a tag the remote already has, and
+any push to go-pdf/fpdf. The `DISABLED` push URL stops a push to upstream
+before it starts. On GitHub, a tag ruleset blocks updating or deleting `v*`
+tags and creating `upstream/*` tags, for clones without the hook.
 
 ## License
 
