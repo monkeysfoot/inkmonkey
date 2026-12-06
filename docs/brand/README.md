@@ -1,6 +1,6 @@
 # inkmonkey brand assets
 
-© 2026 monkeysfoot. **All rights reserved.**
+© 2026 Sean Mathews - monkeysfoot. **All rights reserved.**
 
 The images in this folder (the inkmonkey logo, wordmark, mascot and icon) are
 **not** licensed under the MIT licence that covers inkmonkey's source code.

@@ -35,7 +35,7 @@ inkmonkey problems to those projects.
 
 The inkmonkey name, logo, wordmark and mascot artwork in
 [`docs/brand/`](docs/brand/) are **not** covered by the MIT licence. They are
-© 2026 monkeysfoot, all rights reserved; see
+© 2026 Sean Mathews - monkeysfoot, all rights reserved; see
 [docs/brand/README.md](docs/brand/README.md).
 
 ## What inkmonkey is
